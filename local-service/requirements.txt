@@ -1,0 +1,5 @@
+biryani==0.1.2
+flask==2.3.2
+certifi==2023.6.20
+idna==3.4
+pycparser==2.20

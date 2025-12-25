@@ -1,0 +1,49 @@
+/**
+ * 代码块样式
+ */
+
+.code-block-wrapper {
+  margin: 12px 0;
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.message-content .code-block-wrapper {
+  margin: 12px 0;
+}
+
+.code-block-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 6px 8px;
+  background-color: rgba(158, 158, 158, 0.08);
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.code-block-copy {
+  padding: 4px 8px;
+  font-size: 11px;
+  margin: 0;
+}
+
+.code-block {
+  background-color: var(--vscode-textCodeBlock-background, rgba(30, 30, 30, 0.6));
+  padding: 12px;
+  border-radius: 0;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 13px;
+  overflow-x: auto;
+  margin: 0;
+  border: none;
+  word-wrap: normal;
+  white-space: pre;
+}
+
+.code-block code {
+  display: block;
+  white-space: pre;
+}
+

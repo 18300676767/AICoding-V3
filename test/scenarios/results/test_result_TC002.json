@@ -1,0 +1,21 @@
+{
+  "testCaseId": "TC002",
+  "testCaseName": "添加幂运算功能",
+  "category": "MODIFY",
+  "input": "在计算器中添加幂运算功能，方法名为power，接受base和exponent两个参数",
+  "expectedOutput": {
+    "method_added": "power",
+    "diff_format": "standard_git_diff",
+    "backward_compatibility": true
+  },
+  "actualOutput": {
+    "response": "要在计算器中实现幂运算功能（即求底数的指数次方），我们可以定义一个`power`函数。这个函数将接收两个参数：`base`（基数）和`exponent`（指数）。根据这两个参数，使用Python内置的乘方操作符`**`来计算结果。\n\n下面是一个简单的实现示例：\n\n```python\ndef power(base, exponent):\n    # 使用 ** 运算符来计算 base 的 exponent 次幂\n    result = base ** exponent\n    return result\n\n# 测试代码\nif __name__ == \"__main__\":\n    print(power(2, 3))   # 应输出 8\n    print(power(-2, 3))  # 应输出 -8\n    print(power(2, -3))  # 应输出 0.125\n    print(power(2, 0))   # 应输出 1\n```\n\n这个`power`函数通过简单的乘方操作来完成幂运算。需要注意的是，当指数为负数时，计算结果会是基数的倒数的指数次方；当指数为零时，无论基数为何值（除了0），结果都将是1。\n\n此外，在实际应用中，你可能还需要考虑一些特殊情况或边界情况，比如处理非常大的指数、小数作为基数或指数等。但上述代码已经能够满足大多数基本需求。",
+    "model": "qwen2.5:7b",
+    "traceId": "test-TC002-1766479593775",
+    "duration": 9793,
+    "evalCount": 295,
+    "promptEvalCount": 27
+  },
+  "timestamp": "2025-12-23T08:46:43.568Z",
+  "success": true
+}

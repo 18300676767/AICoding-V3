@@ -1,0 +1,262 @@
+/**
+ * Diff 代码块样式
+ */
+
+.diff-block-wrapper {
+  margin: 12px 0;
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--vscode-editorWidget-background);
+}
+
+.diff-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background-color: rgba(158, 158, 158, 0.08);
+  border-bottom: 1px solid var(--vscode-panel-border);
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.diff-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.diff-language {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(0, 122, 204, 0.15);
+  color: var(--vscode-textLink-foreground);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--vscode-font-family);
+}
+
+.diff-file {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  color: var(--vscode-foreground);
+  padding: 4px 8px;
+  background-color: rgba(158, 158, 158, 0.12);
+  border-radius: 4px;
+}
+
+.diff-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+
+.diff-added {
+  color: #4ec9b0;
+  font-weight: 600;
+}
+
+.diff-removed {
+  color: #f48771;
+  font-weight: 600;
+}
+
+.diff-actions-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.diff-content-wrapper {
+  display: block;
+}
+
+.diff-block {
+  background-color: var(--vscode-textCodeBlock-background, rgba(30, 30, 30, 0.6));
+  padding: 10px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  overflow-x: auto;
+  word-wrap: normal;
+  white-space: pre;
+  line-height: 1.5;
+}
+
+.diff-block code {
+  display: block;
+  white-space: pre;
+}
+
+.diff-line {
+  display: block;
+  padding: 2px 0;
+}
+
+.diff-line-added {
+  background-color: rgba(76, 175, 80, 0.15);
+  color: #4ec9b0;
+}
+
+.diff-line-removed {
+  background-color: rgba(244, 135, 113, 0.15);
+  color: #f48771;
+}
+
+.diff-line-hunk {
+  background-color: rgba(158, 158, 158, 0.2);
+  color: var(--vscode-descriptionForeground);
+  font-weight: 600;
+}
+
+.diff-line-context {
+  color: var(--vscode-foreground);
+}
+
+.diff-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 6px 10px;
+  background-color: rgba(158, 158, 158, 0.08);
+  border-top: 1px solid var(--vscode-panel-border);
+  gap: 6px;
+}
+
+.diff-actions-bottom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 精致的 Accept/Reject 按钮样式 - 针对侧边栏优化 */
+.diff-actions-bottom .action-accept,
+.diff-actions-bottom .action-reject {
+  padding: 4px 10px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: auto;
+  line-height: 1.4;
+  box-shadow: none !important;
+  border-width: 1px;
+  white-space: nowrap;
+  display: inline-block;
+  text-align: center;
+}
+
+.diff-actions-bottom .action-accept {
+  background-color: rgba(76, 175, 80, 0.15);
+  color: #4ec9b0;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.diff-actions-bottom .action-accept:hover {
+  background-color: rgba(76, 175, 80, 0.25);
+  border-color: rgba(76, 175, 80, 0.5);
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.diff-actions-bottom .action-accept:active {
+  background-color: rgba(76, 175, 80, 0.2);
+  transform: scale(0.98);
+  box-shadow: none !important;
+}
+
+.diff-actions-bottom .action-reject {
+  background-color: rgba(244, 135, 113, 0.15);
+  color: #f48771;
+  border: 1px solid rgba(244, 135, 113, 0.3);
+}
+
+.diff-actions-bottom .action-reject:hover {
+  background-color: rgba(244, 135, 113, 0.25);
+  border-color: rgba(244, 135, 113, 0.5);
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.diff-actions-bottom .action-reject:active {
+  background-color: rgba(244, 135, 113, 0.2);
+  transform: scale(0.98);
+  box-shadow: none !important;
+}
+
+.diff-actions-bottom .action-accept:disabled,
+.diff-actions-bottom .action-reject:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.diff-toggle-btn {
+  padding: 4px 6px;
+  margin: 0;
+  background: transparent;
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: auto;
+  box-shadow: none;
+}
+
+.diff-toggle-btn:hover {
+  background-color: rgba(158, 158, 158, 0.12);
+  border-color: var(--vscode-panel-border);
+  transform: none;
+}
+
+.diff-toggle-btn:active {
+  transform: scale(0.98);
+}
+
+.diff-toggle-icon {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.diff-copy-btn,
+.command-copy-btn,
+.command-run-btn {
+  padding: 3px 8px;
+  font-size: 10px;
+  margin: 0;
+  min-width: auto;
+  border-radius: 3px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: none;
+  border-width: 1px;
+  transition: all 0.15s ease;
+}
+
+.diff-copy-btn:hover,
+.command-copy-btn:hover,
+.command-run-btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.diff-copy-btn:active,
+.command-copy-btn:active,
+.command-run-btn:active {
+  transform: scale(0.98);
+}
+

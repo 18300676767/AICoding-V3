@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+ENV/
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+temp_*.js
+temp_*.js.map
+
+# TypeScript
+*.tsbuildinfo
+*.map
+
+# VS Code Extension
+*.vsix
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Project specific
+extension/out/
+local-service/dist/
+
+# Large binary files (exceed GitHub 100MB limit)
+google.gemini/cloudcode_cli/
+google.gemini/cloudcode_cli.zip
+**/cloudcode_cli
+**/cloudcode_cli.exe
+**/cloudcode_cli.zip
+

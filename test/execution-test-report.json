@@ -1,0 +1,15 @@
+{
+  "timestamp": "2025-12-23T07:23:05.503Z",
+  "testWorkspace": "E:\\open\\AutoCoding\\tests",
+  "summary": {
+    "totalTools": 20,
+    "testedTools": 4,
+    "note": "这是基础功能测试，完整测试需要编译后的代码和LLM服务"
+  },
+  "recommendations": [
+    "1. 运行 npm run build 编译 local-service",
+    "2. 确保 Ollama 服务运行（用于LLM驱动的工具）",
+    "3. 使用完整的测试框架（如 Jest）进行集成测试",
+    "4. 测试每个工具的实际执行能力"
+  ]
+}

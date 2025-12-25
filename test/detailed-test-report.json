@@ -1,0 +1,745 @@
+{
+  "timestamp": "2025-12-23T07:28:40.784Z",
+  "ollamaAvailable": true,
+  "summary": {
+    "total": 21,
+    "success": 21,
+    "failed": 0,
+    "llmTools": 5,
+    "llmSuccess": 5,
+    "totalDuration": 16025
+  },
+  "results": [
+    {
+      "toolName": "read_file",
+      "params": {
+        "filePath": "test-simple.txt"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "path": "test-simple.txt",
+          "content": "Hello, World!\nThis is a simple test file.\nLine 3",
+          "totalLines": 3,
+          "truncated": false
+        },
+        "metadata": {
+          "duration": 0
+        }
+      },
+      "duration": 1,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:24.756Z"
+    },
+    {
+      "toolName": "list_files",
+      "params": {
+        "directory": ".",
+        "recursive": false
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "directory": ".",
+          "files": [
+            {
+              "path": "e2e",
+              "type": "directory"
+            },
+            {
+              "path": "integration",
+              "type": "directory"
+            },
+            {
+              "path": "subdir",
+              "type": "directory"
+            },
+            {
+              "path": "test-code.js",
+              "type": "file",
+              "size": 188
+            },
+            {
+              "path": "test-code.py",
+              "type": "file",
+              "size": 237
+            },
+            {
+              "path": "test-simple.txt",
+              "type": "file",
+              "size": 48
+            },
+            {
+              "path": "test-write.txt",
+              "type": "file",
+              "size": 41
+            },
+            {
+              "path": "unit",
+              "type": "directory"
+            }
+          ],
+          "count": 8
+        },
+        "metadata": {
+          "duration": 0
+        }
+      },
+      "duration": 0,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:24.757Z"
+    },
+    {
+      "toolName": "create_file",
+      "params": {
+        "filePath": "test-create.txt",
+        "content": "This is a created file.\nLine 2\nLine 3"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "path": "test-create.txt",
+          "created": true,
+          "overwritten": false,
+          "size": 37,
+          "lines": 3
+        },
+        "metadata": {
+          "duration": 0
+        }
+      },
+      "duration": 1,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:24.758Z"
+    },
+    {
+      "toolName": "write_file",
+      "params": {
+        "filePath": "test-write.txt",
+        "content": "Written content\nSecond line",
+        "mode": "overwrite"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "path": "test-write.txt",
+          "mode": "overwrite",
+          "written": true,
+          "fileExisted": true,
+          "size": 27,
+          "lines": 2
+        },
+        "metadata": {
+          "duration": 0
+        }
+      },
+      "duration": 1,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:24.759Z"
+    },
+    {
+      "toolName": "write_file",
+      "params": {
+        "filePath": "test-write.txt",
+        "content": "\nAppended line",
+        "mode": "append"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "path": "test-write.txt",
+          "mode": "append",
+          "written": true,
+          "fileExisted": true,
+          "size": 14,
+          "lines": 2
+        },
+        "metadata": {
+          "duration": 1
+        }
+      },
+      "duration": 1,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:24.761Z"
+    },
+    {
+      "toolName": "search_code",
+      "params": {
+        "query": "def",
+        "filePattern": "**/*.py"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "query": "def",
+          "filePattern": "**/*.py",
+          "results": [],
+          "totalMatches": 0,
+          "filesMatched": 0
+        },
+        "metadata": {
+          "duration": 1
+        }
+      },
+      "duration": 1,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:24.762Z"
+    },
+    {
+      "toolName": "backup_file",
+      "params": {
+        "filePath": "test-simple.txt",
+        "strategy": "timestamp"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "filePath": "test-simple.txt",
+          "backupPath": ".aicoding/backups/test-simple.2025-12-23_07-28-24-763Z.txt",
+          "strategy": "timestamp",
+          "size": 48,
+          "timestamp": "2025-12-23T07:28:24.764Z"
+        },
+        "metadata": {
+          "duration": 2
+        }
+      },
+      "duration": 2,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:24.764Z"
+    },
+    {
+      "toolName": "move_file",
+      "params": {
+        "sourcePath": "test-create.txt",
+        "targetPath": "test-moved.txt"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "sourcePath": "test-create.txt",
+          "targetPath": "test-moved.txt",
+          "moved": true,
+          "overwritten": false,
+          "size": 37
+        },
+        "metadata": {
+          "duration": 0
+        }
+      },
+      "duration": 1,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:24.765Z"
+    },
+    {
+      "toolName": "read_file_summary",
+      "params": {
+        "filePath": "test-code.py",
+        "summaryType": "code"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "filePath": "test-code.py",
+          "summaryType": "code",
+          "summary": "概要：这是一个简单的Python脚本，主要功能是通过hello和add两个函数实现打招呼和加法操作，并在main函数中调用这两个函数进行测试。文件使用PEP 8编码规范，依赖标准库无特殊配置。关键函数包括hello(name)用于打招呼，add(a, b)用于执行加法运算。",
+          "originalLength": 237,
+          "summaryLength": 137
+        },
+        "metadata": {
+          "duration": 1127
+        }
+      },
+      "duration": 1128,
+      "isLLM": true,
+      "ollamaAvailable": true,
+      "timestamp": "2025-12-23T07:28:25.894Z"
+    },
+    {
+      "toolName": "apply_code_changes",
+      "params": {
+        "changes": [
+          {
+            "filePath": "test-diff.txt",
+            "diff": "diff --git a/test-diff.txt b/test-diff.txt\n--- /dev/null\n+++ b/test-diff.txt\n@@ -0,0 +1,2 @@\n+Line 1\n+Line 2\n",
+            "isNewFile": true
+          }
+        ],
+        "dryRun": true
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "dryRun": true,
+          "changes": [
+            {
+              "filePath": "test-diff.txt",
+              "success": true,
+              "isNewFile": true,
+              "backupPath": "would-be-created"
+            }
+          ],
+          "summary": {
+            "total": 1,
+            "newFiles": 1,
+            "modifiedFiles": 0
+          }
+        },
+        "metadata": {
+          "duration": 0
+        }
+      },
+      "duration": 0,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:25.894Z"
+    },
+    {
+      "toolName": "analyze_code_structure",
+      "params": {
+        "filePath": "test-code.py"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "file": "test-code.py",
+          "language": "Python",
+          "classes": [],
+          "functions": [
+            {
+              "name": "hello",
+              "line": 1,
+              "signature": "def hello(name):"
+            },
+            {
+              "name": "add",
+              "line": 5,
+              "signature": "def add(a, b):"
+            },
+            {
+              "name": "main",
+              "line": 9,
+              "signature": "def main():"
+            }
+          ],
+          "imports": [],
+          "exports": [],
+          "dependencies": []
+        },
+        "metadata": {
+          "duration": 0,
+          "language": "Python",
+          "totalLines": 15
+        }
+      },
+      "duration": 1,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:25.895Z"
+    },
+    {
+      "toolName": "analyze_code_with_llm",
+      "params": {
+        "filePath": "test-code.py",
+        "analysisType": "purpose"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "file": "test-code.py",
+          "analysis": {
+            "purpose": "```json\n{\n  \"purpose\": \"该Python脚本的主要目的是定义两个函数：一个用于向某人打招呼，并接收参数name；另一个用于加法操作，接收两个参数a和b。函数hello会返回一条问候信息给传入的名字参数，而add函数则接受两个数值作为输入并返回它们的和。在main函数中，首先调用hello函数并打印结果，然后调用add函数并打印其结果。最后，在if __name__ == \"_",
+            "potentialIssues": [],
+            "improvementSuggestions": []
+          },
+          "rawResponse": "```json\n{\n  \"purpose\": \"该Python脚本的主要目的是定义两个函数：一个用于向某人打招呼，并接收参数name；另一个用于加法操作，接收两个参数a和b。函数hello会返回一条问候信息给传入的名字参数，而add函数则接受两个数值作为输入并返回它们的和。在main函数中，首先调用hello函数并打印结果，然后调用add函数并打印其结果。最后，在if __name__ == \"__main__\":语句确保当该脚本被直接运行时执行main()函数，从而实现代码的主要功能：展示两个简单函数的使用方法和输出结果。\"\n}\n```"
+        },
+        "metadata": {
+          "duration": 1799,
+          "analysisType": "purpose"
+        }
+      },
+      "duration": 1800,
+      "isLLM": true,
+      "ollamaAvailable": true,
+      "timestamp": "2025-12-23T07:28:27.695Z"
+    },
+    {
+      "toolName": "analyze_context",
+      "params": {
+        "conversationHistory": [
+          {
+            "role": "user",
+            "content": "Hello"
+          },
+          {
+            "role": "assistant",
+            "content": "Hi there!"
+          }
+        ],
+        "analysisType": "topic"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "currentTopic": "打招呼",
+          "keyDecisions": [
+            {
+              "decision": "用户发出了问候",
+              "reason": "开始对话",
+              "timestamp": ""
+            }
+          ],
+          "focusAreas": {
+            "files": [],
+            "features": [],
+            "issues": []
+          },
+          "conversationFlow": [
+            "用户首次打招呼",
+            "助手回应打招呼"
+          ],
+          "summary": "用户和助手进行初次问候，对话仅涉及基本的打招呼内容。"
+        },
+        "metadata": {
+          "duration": 1474
+        }
+      },
+      "duration": 1474,
+      "isLLM": true,
+      "ollamaAvailable": true,
+      "timestamp": "2025-12-23T07:28:29.169Z"
+    },
+    {
+      "toolName": "read_dependency_graph",
+      "params": {
+        "filePath": "test-code.py"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "file": "test-code.py",
+          "dependencies": [],
+          "exports": [
+            "hello",
+            "add",
+            "main"
+          ],
+          "projectDependencies": null
+        },
+        "metadata": {
+          "duration": 1
+        }
+      },
+      "duration": 1,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:29.170Z"
+    },
+    {
+      "toolName": "read_call_graph",
+      "params": {
+        "filePath": "test-code.py",
+        "functionName": "hello"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "functionName": "hello",
+          "filePath": "test-code.py",
+          "direction": "both",
+          "calls": [
+            {
+              "caller": {
+                "file": "test-code.py",
+                "function": "hello",
+                "line": 1
+              },
+              "callee": {
+                "file": "test-code.py",
+                "function": "hello"
+              }
+            },
+            {
+              "caller": {
+                "file": "test-code.py",
+                "function": "main",
+                "line": 10
+              },
+              "callee": {
+                "file": "test-code.py",
+                "function": "hello"
+              }
+            }
+          ],
+          "summary": {
+            "totalCalls": 2,
+            "callers": 2,
+            "callees": 1,
+            "files": [
+              "test-code.py"
+            ]
+          }
+        },
+        "metadata": {
+          "duration": 1
+        }
+      },
+      "duration": 1,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:29.171Z"
+    },
+    {
+      "toolName": "understand_project",
+      "params": {
+        "depth": 2
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "projectType": "未明确指示",
+          "architecture": "未明确指示",
+          "techStack": {
+            "language": "多种（JavaScript、Python等）",
+            "frameworks": "未明确使用任何框架",
+            "libraries": "未明确使用任何库",
+            "buildTools": "未明确使用构建工具或包管理器",
+            "testFramework": "未明确使用测试框架"
+          },
+          "codeStyle": {
+            "namingConvention": "未明确命名规范",
+            "organization": "文件结构简单，如subdir/nested.txt, test-code.js等",
+            "commentStyle": "无明显注释风格",
+            "designPatterns": "未明确使用设计模式"
+          },
+          "dependencies": {
+            "modules": "多个脚本（test-code.js、test-code.py、nested.txt等）",
+            "external": "外部依赖不明",
+            "coupling": "内部模块耦合度低，主要是文件和简单的脚本"
+          },
+          "characteristics": {
+            "complexity": "复杂度中等（包含多种语言的脚本）",
+            "maturity": "开发阶段",
+            "teamSize": "小型团队或个人项目",
+            "domain": "未明确业务领域"
+          },
+          "summary": "这是一个包含多种编程语言和脚本的小型开发项目，主要涉及JavaScript和Python。技术栈较为简单，没有明确的框架、库、构建工具或测试框架使用情况。代码风格也较为简洁，缺乏明显的命名规范和注释。项目的复杂度中等，属于开发阶段的小型项目团队规模较小且业务领域未明。"
+        },
+        "metadata": {
+          "duration": 4507
+        }
+      },
+      "duration": 4507,
+      "isLLM": true,
+      "ollamaAvailable": true,
+      "timestamp": "2025-12-23T07:28:33.679Z"
+    },
+    {
+      "toolName": "analyze_project_structure",
+      "params": {
+        "maxDepth": 2,
+        "includeFiles": true
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "root": {
+            "name": "tests",
+            "type": "directory",
+            "children": [
+              {
+                "name": "e2e",
+                "type": "directory",
+                "fileCount": 0,
+                "size": 0
+              },
+              {
+                "name": "integration",
+                "type": "directory",
+                "fileCount": 0,
+                "size": 0
+              },
+              {
+                "name": "subdir",
+                "type": "directory",
+                "children": [
+                  {
+                    "name": "nested.txt",
+                    "type": "file",
+                    "size": 19
+                  }
+                ],
+                "fileCount": 1,
+                "size": 19
+              },
+              {
+                "name": "test-code.js",
+                "type": "file",
+                "size": 188
+              },
+              {
+                "name": "test-code.py",
+                "type": "file",
+                "size": 237
+              },
+              {
+                "name": "test-moved.txt",
+                "type": "file",
+                "size": 37
+              },
+              {
+                "name": "test-simple.txt",
+                "type": "file",
+                "size": 48
+              },
+              {
+                "name": "test-write.txt",
+                "type": "file",
+                "size": 41
+              },
+              {
+                "name": "unit",
+                "type": "directory",
+                "fileCount": 0,
+                "size": 0
+              }
+            ],
+            "fileCount": 6,
+            "size": 570
+          },
+          "stats": {
+            "totalFiles": 6,
+            "totalDirectories": 5,
+            "totalSize": 570,
+            "languages": [
+              {
+                "name": "JavaScript",
+                "count": 1
+              },
+              {
+                "name": "Python",
+                "count": 1
+              }
+            ]
+          },
+          "organization": {
+            "type": "flat",
+            "mainDirectories": [
+              "e2e",
+              "integration",
+              "subdir",
+              "unit"
+            ],
+            "entryPoints": []
+          }
+        },
+        "metadata": {
+          "duration": 1
+        }
+      },
+      "duration": 1,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:33.680Z"
+    },
+    {
+      "toolName": "generate_documentation",
+      "params": {
+        "docType": "readme"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "docType": "readme",
+          "content": "# README\n\n## Project Information\n\nThe project structure includes the following files and directories:\n\n- **subdir**:\n  - **nested.txt**: A text file with size of 19 bytes.\n  \n- **test-code.js**: JavaScript file with a size of 188 bytes.\n  \n- **test-code.py**: Python file with a size of 237 bytes.\n  \n- **test-moved.txt**: Text file with a size of 37 bytes.\n  \n- **test-simple.txt**: Text file with a size of 48 bytes.\n  \n- **test-write.txt**: Text file with a size of 41 bytes.\n\n## Project Structure\n\n```\ntests/\n|-- e2e/ (directory, 0 files, 0 bytes)\n|-- integration/ (directory, 0 files, 0 bytes)\n|-- subdir/\n|   `-- nested.txt (file, 19 bytes)\n|-- test-code.js (file, 188 bytes)\n|-- test-code.py (file, 237 bytes)\n|-- test-moved.txt (file, 37 bytes)\n|-- test-simple.txt (file, 48 bytes)\n|-- test-write.txt (file, 41 bytes)\n|-- unit/ (directory, 0 files, 0 bytes)\n```\n\n## Project Statistics\n\n- **Total Files**: 6\n- **Total Directories**: 5\n- **Total Size**: 570 bytes\n- **Supported Languages**:\n  - JavaScript: 1 file\n  - Python: 1 file\n\n## Organization of Main Directories\n\nThe main directories in the project are:\n\n- `e2e`\n- `integration`\n- `subdir`\n- `unit`\n\nThere are no entry points defined for this project.\n\n---\n\nNote: The `package.json` file could not be read. If you need to configure your project further, consider creating a sample `package.json` with the following structure:\n\n```json\n{\n  \"name\": \"tests\",\n  \"version\": \"0.1.0\",\n  \"description\": \"\",\n  \"main\": \"test-code.js\", // or \"test-code.py\" if Python is used\n  \"scripts\": {\n    \"test\": \"echo \\\"Error: no test specified\\\"\",\n    \"precommit\": \"echo \\\"No pre-commit hook defined\\\"\",\n    \"lint\": \"echo \\\"No linter configured\\\"\",\n    \"start\": \"echo \\\"No start script defined\\\"\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"dependencies\": {}\n}\n```\n\nThis is a basic template to get started. Adjust as needed based on your project requirements.",
+          "outputPath": "README.md",
+          "length": 1921
+        },
+        "metadata": {
+          "duration": 7080
+        }
+      },
+      "duration": 7081,
+      "isLLM": true,
+      "ollamaAvailable": true,
+      "timestamp": "2025-12-23T07:28:40.761Z"
+    },
+    {
+      "toolName": "execute_command",
+      "params": {
+        "command": "echo",
+        "args": [
+          "Hello from test"
+        ]
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "exitCode": 0,
+          "stdout": "Hello from test\r\n",
+          "stderr": "",
+          "duration": 22
+        },
+        "metadata": {
+          "duration": 22
+        }
+      },
+      "duration": 22,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:40.783Z"
+    },
+    {
+      "toolName": "clear_cache",
+      "params": {
+        "cacheType": "all"
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "cacheType": "all",
+          "cleared": [],
+          "totalCleared": 0,
+          "message": "缓存目录不存在，无需清除"
+        },
+        "metadata": {
+          "duration": 1
+        }
+      },
+      "duration": 1,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:40.784Z"
+    },
+    {
+      "toolName": "delete_file",
+      "params": {
+        "filePath": "test-moved.txt",
+        "confirm": true
+      },
+      "result": {
+        "success": true,
+        "data": {
+          "path": "test-moved.txt",
+          "deleted": true
+        },
+        "metadata": {
+          "duration": 0
+        }
+      },
+      "duration": 0,
+      "isLLM": false,
+      "ollamaAvailable": false,
+      "timestamp": "2025-12-23T07:28:40.784Z"
+    }
+  ]
+}

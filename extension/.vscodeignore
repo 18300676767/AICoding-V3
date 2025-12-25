@@ -1,0 +1,20 @@
+/.git/**
+/node_modules/**
+webview-src/**
+webview-src/node_modules/**
+*.tsbuildinfo
+*.map
+media/gemini/app_bundle.js.map
+media/gemini/style.css.map
+media/gemini/legacy/**/*
+src/**
+tsconfig.json
+package-lock.json
+*.log
+.DS_Store
+Thumbs.db
+# keep main media files we still use:
+!media/gemini/index.html
+!media/gemini/main.js
+!media/gemini/styles.css
+

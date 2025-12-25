@@ -1,0 +1,127 @@
+/**
+ * 命令行块样式
+ */
+
+.command-block-wrapper {
+  margin: 10px 0;
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--vscode-editorWidget-background);
+}
+
+.command-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background-color: rgba(158, 158, 158, 0.08);
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.command-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--vscode-descriptionForeground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.command-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.command-block {
+  background-color: var(--vscode-textCodeBlock-background, rgba(30, 30, 30, 0.6));
+  padding: 10px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 12px;
+  overflow-x: auto;
+  word-wrap: normal;
+  white-space: pre;
+  line-height: 1.5;
+}
+
+.command-block code {
+  display: block;
+  white-space: pre;
+  color: var(--vscode-foreground);
+}
+
+/* 精致的命令按钮样式 - 针对侧边栏优化 */
+.command-actions .action-run,
+.command-actions .action-copy {
+  padding: 3px 8px;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 500;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-width: auto;
+  line-height: 1.4;
+  box-shadow: none !important;
+  border-width: 1px;
+  white-space: nowrap;
+  display: inline-block;
+  text-align: center;
+}
+
+.command-actions .action-run {
+  background-color: rgba(33, 150, 243, 0.15);
+  color: var(--vscode-textLink-foreground);
+  border: 1px solid rgba(33, 150, 243, 0.3);
+}
+
+.command-actions .action-run:hover {
+  background-color: rgba(33, 150, 243, 0.25);
+  border-color: rgba(33, 150, 243, 0.5);
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.command-actions .action-run:active {
+  background-color: rgba(33, 150, 243, 0.2);
+  transform: scale(0.98);
+  box-shadow: none !important;
+}
+
+.command-actions .action-copy {
+  background-color: transparent;
+  color: var(--vscode-foreground);
+  border: 1px solid var(--vscode-panel-border);
+}
+
+.command-actions .action-copy:hover {
+  background-color: rgba(158, 158, 158, 0.12);
+  border-color: var(--vscode-panel-border);
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.command-actions .action-copy:active {
+  background-color: rgba(158, 158, 158, 0.18);
+  transform: scale(0.98);
+  box-shadow: none !important;
+}
+
+.command-actions .action-run:disabled,
+.command-actions .action-copy:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 命令注释样式 */
+.message-command-comment {
+  color: var(--vscode-descriptionForeground);
+  font-style: italic;
+  margin-bottom: 4px !important;
+}
+

@@ -1,0 +1,5 @@
+import { createExpressApplication } from './app';
+
+export * from './app';
+
+export const initApp = createExpressApplication;

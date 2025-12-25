@@ -1,0 +1,7 @@
+  image: postgres:latest
+    env_file:
+      - .env.example
+
+
+  volumes:
+    - ./app.db:/var/lib/postgresql/data

@@ -1,0 +1,11 @@
+{
+  "timestamp": "2025-12-23T07:22:55.578Z",
+  "duration": 10,
+  "checks": {
+    "filesExist": true,
+    "registered": true,
+    "definitionsValid": true,
+    "promptsExist": true
+  },
+  "allPassed": true
+}

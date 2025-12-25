@@ -1,0 +1,21 @@
+{
+  "testCaseId": "TC003",
+  "testCaseName": "添加平方根功能",
+  "category": "MODIFY",
+  "input": "添加平方根功能，方法名为sqrt，如果输入负数要抛出ValueError异常",
+  "expectedOutput": {
+    "method_added": "sqrt",
+    "error_handling": "negative_number_raises_value_error",
+    "diff_format": "standard_git_diff"
+  },
+  "actualOutput": {
+    "response": "在Python中，我们可以定义一个名为 `sqrt` 的函数来计算平方根。对于负数的输入，我们将抛出一个 `ValueError` 异常。以下是该函数的实现：\n\n```python\nimport math\n\ndef sqrt(x):\n    if x < 0:\n        raise ValueError(\"Cannot compute the square root of a negative number\")\n    return math.sqrt(x)\n\n# 测试代码\ntry:\n    print(sqrt(4))   # 应输出 2.0\n    print(sqrt(-1))  # 应抛出 ValueError 异常\nexcept ValueError as e:\n    print(e)\n```\n\n在这个实现中，我们首先导入了 `math` 模块来使用其 `sqrt` 函数。然后定义了一个名为 `sqrt` 的函数，它接受一个参数 `x`。\n\n在函数内部，我们首先检查输入的数是否为负数。如果是，则抛出一个带有适当错误消息的 `ValueError` 异常。如果不是负数（即非负数），则使用 `math.sqrt()` 函数计算平方根并返回结果。\n\n最后，我们在主程序中通过一个 `try-except` 块来测试这个函数的行为：当输入为正数时正常输出结果；当输入为负数时捕获并打印异常。",
+    "model": "qwen2.5:7b",
+    "traceId": "test-TC003-1766479604572",
+    "duration": 8983,
+    "evalCount": 273,
+    "promptEvalCount": 27
+  },
+  "timestamp": "2025-12-23T08:46:53.555Z",
+  "success": true
+}

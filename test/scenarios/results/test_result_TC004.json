@@ -1,0 +1,24 @@
+{
+  "testCaseId": "TC004",
+  "testCaseName": "添加运算历史记录功能",
+  "category": "MODIFY",
+  "input": "为计算器添加运算历史记录功能，记录每次运算的表达式和结果",
+  "expectedOutput": {
+    "features_added": [
+      "history",
+      "get_history",
+      "clear_history"
+    ],
+    "diff_format": "standard_git_diff"
+  },
+  "actualOutput": {
+    "response": "要给一个基本计算器增加运算历史记录功能，我们可以按照以下步骤进行：\n\n1. **定义存储机制**：首先需要选择一种方式来保存运算历史。可以使用列表（List）或字典（Dictionary）等数据结构。\n\n2. **设计界面交互**：确保用户可以通过某种方式查看、清除历史记录。例如，添加一个“显示历史”按钮。\n\n3. **实现历史记录功能**：每次完成计算后，将当前表达式和结果添加到存储机制中。\n\n下面是一个简单的Python示例，演示如何在命令行界面实现这一功能：\n\n```python\nclass Calculator:\n    def __init__(self):\n        self.history = []  # 存储运算历史\n\n    def calculate(self, expression: str) -> float:\n        try:\n            result = eval(expression)\n            return result\n        except Exception as e:\n            print(f\"Error evaluating '{expression}': {e}\")\n            return None\n\n    def add_to_history(self, expression: str, result: float):\n        self.history.append((expression, result))\n\n    def display_history(self):\n        if not self.history:\n            print(\"No history available.\")\n            return\n        for idx, (expr, res) in enumerate(self.history, 1):\n            print(f\"{idx}. {expr} = {res}\")\n\ndef main():\n    calc = Calculator()\n    \n    while True:\n        expression = input(\"Enter an equation (or 'exit' to quit): \")\n        \n        if expression.lower() == 'exit':\n            break\n        \n        result = calc.calculate(expression)\n        \n        if result is not None:\n            print(f\"Result: {result}\")\n            calc.add_to_history(expression, result)\n    \n    print(\"\\nDisplaying calculation history:\")\n    calc.display_history()\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### 说明：\n\n1. **Calculator 类**：\n   - `history` 属性用于存储历史记录。\n   - `calculate` 方法用于计算给定的表达式并返回结果。\n   - `add_to_history` 方法将当前操作添加到历史记录中。\n   - `display_history` 方法显示所有保存的历史记录。\n\n2. **main 函数**：\n   - 提供一个简单的命令行界面，允许用户输入表达式，并显示计算结果和历史记录。\n   \n3. **异常处理**：使用 `try...except` 结构来捕获并处理可能的错误（如语法错误）。\n\n4. **退出机制**：当用户输入 \"exit\" 时程序将终止。\n\n这种方法简单明了，适用于小型或教育用途的计算器。对于更复杂的应用场景，可以考虑实现更高级的功能和更好的用户体验设计。",
+    "model": "qwen2.5:7b",
+    "traceId": "test-TC004-1766479614562",
+    "duration": 18466,
+    "evalCount": 558,
+    "promptEvalCount": 24
+  },
+  "timestamp": "2025-12-23T08:47:13.028Z",
+  "success": true
+}
