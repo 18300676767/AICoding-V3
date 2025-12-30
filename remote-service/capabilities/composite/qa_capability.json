@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "capability_id": "qa_capability",
+    "capability_name": "问答能力",
+    "description": "问答能力：用于回答项目相关问题、代码清单查询、技术栈查询等简单问答场景。",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "composite",
+    "tags": ["复合能力", "问答", "信息查询"]
+  },
+  "capability_type": "llm_capability",
+  "implementation": {
+    "capability_type": "llm_capability",
+    "llm_capability": {
+      "type": "llm_capability",
+      "prompt_module": "qa_capability.yaml",
+      "available_tools": ["read_file", "list_files", "query_ast_structure", "query_project_summary", "query_code_relationships", "search_semantic"]
+    }
+  },
+  "quality_standards": {
+    "standards": [
+      "必须主动使用工具查询项目信息，禁止回答'无法找到相关信息'",
+      "必须基于实际查询结果回答，不能假设"
+    ]
+  },
+  "dependencies": ["reading_capability", "query_structure_capability"],
+  "role_requirements": {
+    "senior_engineer": "required",
+    "architect": "required"
+  }
+}
+

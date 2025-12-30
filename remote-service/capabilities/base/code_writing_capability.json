@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "capability_id": "code_writing_capability",
+    "capability_name": "代码编写能力",
+    "description": "实际编写代码的能力，使用apply_code_changes工具应用代码更改",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "base",
+    "tags": ["基础能力", "代码编写"]
+  },
+  "capability_type": "tool",
+  "implementation": {
+    "capability_type": "tool",
+    "tool": {
+      "type": "tool",
+      "tool_name": "apply_code_changes",
+      "alternative_tools": []
+    }
+  },
+  "quality_standards": {
+    "standards": [
+      "必须实际执行代码编写（使用apply_code_changes），不能只说明要写什么",
+      "代码必须基于实际项目结构和技术栈，不能假设",
+      "每个文件必须独立调用apply_code_changes，不能只在文本中展示代码"
+    ]
+  },
+  "dependencies": ["reading_capability"],
+  "role_requirements": {
+    "senior_engineer": "required",
+    "architect": "optional"
+  }
+}
+

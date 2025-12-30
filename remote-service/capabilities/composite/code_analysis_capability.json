@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "capability_id": "code_analysis_capability",
+    "capability_name": "代码分析能力",
+    "description": "代码分析/测试能力：用于代码审查、bug测试、代码优化等场景。遵循代码分析工作流程。",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "composite",
+    "tags": ["复合能力", "代码分析", "代码审查"]
+  },
+  "capability_type": "llm_capability",
+  "implementation": {
+    "capability_type": "llm_capability",
+    "llm_capability": {
+      "type": "llm_capability",
+      "prompt_module": "code_analysis_capability.yaml",
+      "available_tools": ["read_file", "list_files", "search_code", "query_ast_structure", "query_code_relationships", "search_semantic"]
+    }
+  },
+  "quality_standards": {
+    "standards": [
+      "所有分析必须基于实际代码，不能假设",
+      "必须使用工具查询AST结构、调用关系、代码内容",
+      "必须说明信息来源"
+    ]
+  },
+  "dependencies": ["reading_capability", "query_structure_capability"],
+  "role_requirements": {
+    "senior_engineer": "required",
+    "architect": "required",
+    "test_engineer": "required"
+  }
+}
+

@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "capability_id": "query_structure_capability",
+    "capability_name": "结构查询能力",
+    "description": "查询代码结构信息（AST数据）",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "base",
+    "tags": ["基础能力", "结构查询"]
+  },
+  "capability_type": "tool",
+  "implementation": {
+    "capability_type": "tool",
+    "tool": {
+      "type": "tool",
+      "tool_name": "query_ast_structure",
+      "alternative_tools": ["search_semantic", "query_code_relationships"]
+    }
+  },
+  "quality_standards": {
+    "standards": [
+      "必须基于实际查询的AST数据进行分析",
+      "不能假设代码结构",
+      "必须说明数据来源"
+    ]
+  },
+  "dependencies": [],
+  "role_requirements": {
+    "senior_engineer": "required",
+    "architect": "required"
+  }
+}
+

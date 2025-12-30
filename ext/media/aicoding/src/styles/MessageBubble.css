@@ -1,0 +1,106 @@
+.message-bubble {
+  display: flex;
+  flex-direction: column;
+  max-width: 90%;
+  word-wrap: break-word;
+  width: 100%;
+}
+
+.message-bubble-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.message-bubble-assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 100%;
+}
+
+.message-content {
+  padding: 12px 16px;
+  border-radius: 8px;
+  line-height: 1.5;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.message-content pre,
+.message-content code {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.message-content pre {
+  padding: 12px;
+  background-color: var(--vscode-textCodeBlock-background, #1e1e1e);
+  border-radius: 4px;
+  margin: 8px 0;
+}
+
+.message-content code {
+  font-family: var(--vscode-editor-font-family, 'Consolas', 'Monaco', monospace);
+  font-size: var(--vscode-editor-font-size, 14px);
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.message-bubble-user .message-content {
+  background-color: var(--vscode-button-background, #0e639c);
+  color: var(--vscode-button-foreground, #ffffff);
+}
+
+.message-bubble-assistant .message-content {
+  background-color: var(--vscode-editor-background, #1e1e1e);
+  border: 1px solid var(--vscode-panel-border, #3c3c3c);
+  color: var(--vscode-foreground, #cccccc);
+}
+
+.message-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  width: 100%;
+}
+
+/* 确保代码块和预格式化文本占满宽度 */
+.message-content pre,
+.message-content code {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.message-content pre {
+  padding: 12px;
+  background-color: var(--vscode-textCodeBlock-background, rgba(128, 128, 128, 0.1));
+  border: 1px solid var(--vscode-panel-border, #3c3c3c);
+  border-radius: 4px;
+  margin: 8px 0;
+}
+
+.message-content code {
+  font-family: var(--vscode-editor-font-family, 'Consolas', 'Monaco', 'Courier New', monospace);
+  font-size: var(--vscode-editor-font-size, 14px);
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+/* 行内代码 */
+.message-content p code,
+.message-content li code {
+  display: inline;
+  padding: 2px 4px;
+  background-color: var(--vscode-textCodeBlock-background, rgba(128, 128, 128, 0.1));
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+

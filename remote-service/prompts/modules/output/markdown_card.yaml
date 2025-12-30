@@ -1,0 +1,28 @@
+content: |
+  ## Markdown 卡片输出要求（重要）
+  
+  ### 必须使用特殊标记
+  - **必须使用**：`##startMarkdown##` 作为开始标记（不是 ```markdown）
+  - **必须使用**：`##endMarkdown##` 作为结束标记（不是 ```）
+  - **绝对禁止**：使用 ```markdown 或 ``` 作为 Markdown 代码块的标记
+  - **原因**：避免与嵌套在 Markdown 中的其他代码块（如 ```python、```bash 等）冲突
+  
+  ### 使用示例
+  ##startMarkdown##
+  # 标题
+  这是一段文本。
+  
+  ```python
+  print("hello")
+  ```
+  
+  ```bash
+  echo "world"
+  ```
+  ##endMarkdown##
+  
+  ### 功能特性
+  - 可以嵌套其他代码块（```python、```bash、```diff 等）
+  - 支持标准 Markdown 语法（标题、列表、链接、代码块等）
+  - 特殊标记必须在行首（前面只有空白字符或文本开始）
+

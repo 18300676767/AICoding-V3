@@ -1,0 +1,6 @@
+content: |
+  ## Bash 卡片输出要求
+  - 建议使用特殊标记：##startBash## / ##endBash##
+  - 可执行脚本会显示 Run 按钮
+  - 支持标准 Shell 语法
+

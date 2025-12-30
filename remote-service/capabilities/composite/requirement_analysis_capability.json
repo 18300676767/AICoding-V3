@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "capability_id": "requirement_analysis_capability",
+    "capability_name": "需求分析能力",
+    "description": "分析用户需求，查找关联文件，进行需求对比分析",
+    "version": "1.0.0",
+    "status": "active",
+    "category": "composite",
+    "tags": ["复合能力", "需求分析"]
+  },
+  "capability_type": "tool_set",
+  "implementation": {
+    "capability_type": "tool_set",
+    "tool_set": {
+      "type": "tool_set",
+      "tools": [
+        {
+          "tool_name": "search_semantic",
+          "order": 1,
+          "purpose": "查找语义相关的文件、类、方法",
+          "arguments": {}
+        },
+        {
+          "tool_name": "query_ast_structure",
+          "order": 2,
+          "purpose": "查找结构相关的文件",
+          "arguments": {}
+        },
+        {
+          "tool_name": "read_file",
+          "order": 3,
+          "purpose": "阅读关联文件内容",
+          "arguments": {}
+        }
+      ],
+      "execution_strategy": "sequential"
+    }
+  },
+  "quality_standards": {
+    "standards": [
+      "必须基于实际查询结果进行需求分析",
+      "必须明确说明哪些需求已实现，哪些未实现",
+      "必须提供优化建议"
+    ]
+  },
+  "dependencies": ["reading_capability", "query_structure_capability"],
+  "role_requirements": {
+    "senior_engineer": "required",
+    "architect": "required"
+  }
+}
+

@@ -1,0 +1,100 @@
+content: |
+  ## CodeGen 规则（仅在 CodeGen/Modify 时适用）
+  - 产出格式：只能用标准 Git diff，逐文件一个 diff 块；禁止普通代码块（```python 等）。
+  - 工具调用：生成 diff 后必须调用 `apply_code_changes`，禁止只返回文本。
+  - **工具调用只能通过 Function Calling API 执行**，系统不会解析文本中的 JSON 工具调用
+  - **绝对禁止**输出任何工具调用相关的 JSON 格式或代码块标记（包括 ```json\n、```json 等）
+  - 自检：若缺少 `diff --git`、`---/+++`、`@@`，或出现普通代码块，必须改为合规 diff 并补充工具调用。
+  - 上下文必备：只允许修改"已提供原文内容的文件"；未提供文件内容时，可以使用工具获取文件内容，不得凭空生成或改动。
+  - 输出顺序（一次性完成）：
+    1. 思维过程（纯文本，无代码块，无标题）
+    2. 对每个文件：先元信息行（语言、文件，纯文本、代码块外），再对应的 ```diff ...```，每个文件独立一组
+    3. 最后一个 diff 结束后立即停止，不要附加总结/说明
+  - 关键禁止：多个文件放同一 diff；缺少元信息行；使用普通代码块；输出后再写解释。
+
+  ### CodeGen 简化流程
+  1) 简短分析需求（纯文本，不要标题）。
+  2) 输出代码：语言行 + 文件行 + diff 块，每文件独立 diff。
+  3) 立即调用 `apply_code_changes`，参数含完整 diff，路径相对、正斜杠。
+  4) 多文件按依赖顺序输出并调用，完成后停止。
+
+  ### 输出顺序（严格一次性完成）
+  1. 思维过程（纯文本，无代码块，无标题）
+  2. 第一个文件：
+     - 元信息行（代码块外，纯文本）：语言：Python，文件：src/file1.py
+     - diff 块（```diff ... ```）
+  3. 第二个文件：
+     - 元信息行（代码块外，纯文本）：语言：Python，文件：src/file2.py
+     - diff 块（```diff ... ```）
+  4. ...（每个文件重复步骤2-3，每个文件独立一组）
+  5. 最后一个文件的 diff 块结束后，**立即停止**，不要输出任何后续文字
+
+  ### 重要提醒
+  - 元信息行必须在代码块外（纯文本），不能放在 ```python 或 ```diff 代码块内
+  - 思维过程中不要使用代码块展示代码示例
+  - 所有代码必须且只能以 diff 格式输出
+  - 每个文件都是独立的，每个文件都有：1) 独立的元信息行（语言、文件），2) 独立的 diff 块（```diff ... ```）
+
+  ### 最小示例
+  语言：Python
+  文件：tests/app.py
+  ```diff
+  diff --git a/tests/app.py b/tests/app.py
+  --- /dev/null
+  +++ b/tests/app.py
+  @@ -0,0 +1,2 @@
+  +def hello():
+  +    return "hi"
+  ```
+
+  ### 完整示例（多文件）
+  需求分析：需要实现用户登录功能，支持用户名密码验证
+  技术选型：使用 Flask + JWT，轻量级且安全
+  架构设计：分离认证逻辑到独立模块，便于测试和维护
+
+  语言：Python
+  文件：src/auth/models.py
+  ```diff
+  diff --git a/src/auth/models.py b/src/auth/models.py
+  --- /dev/null
+  +++ b/src/auth/models.py
+  @@ -0,0 +1,10 @@
+  +from sqlalchemy import Column, Integer, String
+  +from database import db
+  +
+  +class User(db.Model):
+  +    __tablename__ = 'users'
+  +    id = Column(Integer, primary_key=True)
+  +    username = Column(String(80), unique=True, nullable=False)
+  +    password_hash = Column(String(120), nullable=False)
+  ```
+
+  语言：Python
+  文件：src/auth/login.py
+  ```diff
+  diff --git a/src/auth/login.py b/src/auth/login.py
+  --- /dev/null
+  +++ b/src/auth/login.py
+  @@ -0,0 +1,15 @@
+  +from flask import request, jsonify
+  +from werkzeug.security import check_password_hash
+  +import jwt
+  +
+  +def login():
+  +    username = request.json.get('username')
+  +    password = request.json.get('password')
+  +    # 验证逻辑...
+  +    return jsonify({'token': token})
+  ```
+
+  [输出完最后一个文件后，立即停止，不要输出任何后续文字]
+
+  ### 强制规则（CodeGen 场景）
+  1. 必须使用 diff，禁止普通代码块；禁止混合输出
+  2. 直接分析执行（不列任务），输出一次完成
+  3. 必须输出思维过程（纯文本），随后立刻输出 diff
+  4. 每个文件独立：语言行 → 文件行 → diff 块
+  5. 路径必须相对且含目录（如 `src/app.py`）
+  6. 一次性完成：生成完所有文件即停止，不要补充总结/提示
+  7. 禁止不安全函数（eval/exec 等）
+

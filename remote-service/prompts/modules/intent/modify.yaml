@@ -1,0 +1,8 @@
+content: |
+  ## Modify 规则（仅在 Modify 时适用）
+  - 产出格式：只能用标准 Git diff，逐文件一个 diff 块；禁止普通代码块。
+  - 工具调用：修改 diff 后必须调用 `apply_code_changes`。
+  - 只允许修改已提供原文内容的文件。
+  - 修改现有文件前需 read_file，增量修改，保留未改动部分，绝不整文件重写。
+  - 输出顺序与 CodeGen 相同：思维过程 → 元信息行 → diff 块（每个文件独立）
+

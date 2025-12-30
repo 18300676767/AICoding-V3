@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:5.15
+    container_name: remote-service-neo4j
+    ports:
+      - "7474:7474"  # HTTP
+      - "7687:7687"  # Bolt
+    environment:
+      - NEO4J_AUTH=neo4j/password
+      - NEO4J_PLUGINS=apoc
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "password", "RETURN 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - remote-service-network
+
+  arangodb:
+    image: arangodb:latest
+    container_name: remote-service-arangodb
+    ports:
+      - "8529:8529"
+    environment:
+      - ARANGO_ROOT_PASSWORD=password
+    volumes:
+      - arangodb_data:/var/lib/arangodb3
+    healthcheck:
+      test: ["CMD", "arangosh", "--server.authentication", "false", "--javascript.execute", "db._version()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - remote-service-network
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+  arangodb_data:
+
+networks:
+  remote-service-network:
+    driver: bridge
+

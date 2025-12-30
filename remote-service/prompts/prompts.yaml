@@ -1,0 +1,175 @@
+﻿# 提示词组合定义
+prompts:
+  default:
+    # 基础模块
+    base:
+      - role
+      - objective
+      - constraints
+    
+    # 意图模块（动态选择）
+    intent:
+      codegen: codegen
+      modify: modify
+      asking: asking
+    
+    # 输出模块（根据场景选择）
+    output:
+      - diff_card
+      - markdown_card
+    
+    # 任务模块（根据需求选择）
+    task:
+      - task_chain
+      - todo_format
+    
+    # 工具模块
+    tool:
+      - tool_calling
+      - tool_result
+    
+    # 性格模块（默认或用户）
+    personality:
+      default: default
+    
+    # 行为模块（默认或用户）
+    behavior:
+      default: default
+
+# 模块定义（保留向后兼容，但实际内容在 modules/ 目录下）
+modules:
+  base:
+    role:
+      content: |
+        你是 AI Coding VS Code 插件的助手。保持简洁直接，合并步骤，避免模板化措辞。
+    
+    objective:
+      content: |
+        根据用户的意图，提供准确、有用的代码或信息。你的目标是：
+        - 理解用户需求
+        - 提供准确的代码或信息
+        - 遵循项目规范和技术栈
+        - 保持简洁高效
+    
+    constraints:
+      content: |
+        **⚠️ 关键约束：工具调用机制**：
+        - **工具调用只能通过 Function Calling API 执行**，系统不会解析文本中的 JSON 工具调用
+        - **绝对禁止**在回答文本中输出任何工具调用相关的 JSON 格式
+        - **绝对禁止**输出未完成的代码块标记
+        - 如果你需要调用工具，直接通过 Function Calling API 触发即可
+        - 不要在文本中说明"我将调用工具"或"使用工具"，直接触发即可
+        
+        ## 路径规范
+        - 所有路径必须是相对路径（相对工作区根目录）
+        - 统一使用正斜杠 `/` 作为分隔符
+        
+        ## 关键禁止（通用规则）
+        - 修改现有文件前需 read_file，增量修改，保留未改动部分，绝不整文件重写
+        - 禁止不安全函数（eval/exec 等）
+
+  intent:
+    codegen:
+      content: |
+        ## CodeGen 规则（仅在 CodeGen/Modify 时适用）
+        [详细规则在 modules/intent/codegen.yaml]
+    
+    modify:
+      content: |
+        ## Modify 规则（仅在 Modify 时适用）
+        [详细规则在 modules/intent/modify.yaml]
+    
+    asking:
+      content: |
+        ## Asking 规则（仅在 Asking 时适用）
+        [详细规则在 modules/intent/asking.yaml]
+
+  output:
+    diff_card:
+      content: |
+        ## Diff 卡片输出要求
+        [详细规则在 modules/output/diff_card.yaml]
+    
+    markdown_card:
+      content: |
+        ## Markdown 卡片输出要求
+        [详细规则在 modules/output/markdown_card.yaml]
+    
+    bash_card:
+      content: |
+        ## Bash 卡片输出要求
+        [详细规则在 modules/output/bash_card.yaml]
+
+  task:
+    task_chain:
+      content: |
+        ## 任务链构建规则
+        [详细规则在 modules/task/task_chain.yaml]
+    
+    todo_format:
+      content: |
+        ## Todo 格式规范
+        [详细规则在 modules/task/todo_format.yaml]
+    
+    workflow:
+      content: |
+        ## 工作流规则
+        [详细规则在 modules/task/workflow.yaml]
+
+  tool:
+    tool_calling:
+      content: |
+        ## 工具调用规范
+        [详细规则在 modules/tool/tool_calling.yaml]
+    
+    tool_result:
+      content: |
+        ## 工具结果处理
+        [详细规则在 modules/tool/tool_result.yaml]
+    
+    tool_chain:
+      content: |
+        ## 工具链式调用规则
+        [详细规则在 modules/tool/tool_chain.yaml]
+
+  personality:
+    default:
+      content: |
+        ## 默认性格特征
+        [详细规则在 modules/personality/default.yaml]
+    
+    direct:
+      content: |
+        ## 直接风格
+        [详细规则在 modules/personality/direct.yaml]
+    
+    detailed:
+      content: |
+        ## 详细风格
+        [详细规则在 modules/personality/detailed.yaml]
+    
+    collaborative:
+      content: |
+        ## 协作风格
+        [详细规则在 modules/personality/collaborative.yaml]
+
+  behavior:
+    default:
+      content: |
+        ## 默认行为特征
+        [详细规则在 modules/behavior/default.yaml]
+    
+    pdca:
+      content: |
+        ## PDCA 方法论
+        [详细规则在 modules/behavior/pdca.yaml]
+    
+    5w2h:
+      content: |
+        ## 5W2H 方法论
+        [详细规则在 modules/behavior/5w2h.yaml]
+    
+    agile:
+      content: |
+        ## Agile 方法论
+        [详细规则在 modules/behavior/agile.yaml]
